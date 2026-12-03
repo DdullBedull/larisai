@@ -28,6 +28,49 @@
             </div>
         @endif
 
+        <div class="bg-white p-4 shadow sm:rounded-lg" x-data="aiAdvice({{ $range }})">
+            <div class="flex items-center justify-between mb-2">
+                <h3 class="font-semibold">✦ Saran AI (Gemini)</h3>
+                <button type="button" @click="ask()" :disabled="loading || {{ $count }} === 0"
+                        class="px-3 py-2 bg-amber-500 text-white rounded-md text-sm font-semibold disabled:opacity-50">
+                    <span x-text="loading ? 'AI sedang menganalisis...' : (advice ? 'Analisis ulang' : 'Minta saran AI')"></span>
+                </button>
+            </div>
+            <p x-show="!advice && !error && !loading" class="text-sm text-gray-400">
+                Klik tombol untuk mendapat 3 saran praktis dari AI berdasarkan data penjualan periode ini.
+            </p>
+            <p x-show="error" x-text="error" class="text-sm text-red-600"></p>
+            <div x-show="advice" x-text="advice" class="text-sm leading-relaxed whitespace-pre-wrap"></div>
+        </div>
+
+        <script>
+            function aiAdvice(range) {
+                return {
+                    advice: '', error: '', loading: false,
+                    async ask() {
+                        this.loading = true; this.error = '';
+                        try {
+                            const res = await fetch('{{ route('analytics.ai') }}', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'Accept': 'application/json',
+                                    'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content,
+                                },
+                                body: JSON.stringify({ range }),
+                            });
+                            const data = await res.json();
+                            if (!res.ok) { this.error = data.message || 'Gagal meminta saran.'; this.advice = ''; }
+                            else { this.advice = data.advice; }
+                        } catch (e) {
+                            this.error = 'Koneksi bermasalah, coba lagi.';
+                        }
+                        this.loading = false;
+                    },
+                };
+            }
+        </script>
+
         <div class="grid grid-cols-3 gap-4">
             <div class="bg-white p-4 shadow sm:rounded-lg">
                 <div class="text-xs text-gray-500">Total omzet</div>

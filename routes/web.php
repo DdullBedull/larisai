@@ -29,6 +29,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/analytics', [AnalyticsController::class, 'index'])->name('analytics.index');
     Route::get('/content', [ContentController::class, 'index'])->name('content.index');
     Route::post('/content/generate', [ContentController::class, 'generate'])->name('content.generate');
+    Route::post('/analytics/ai', [AnalyticsController::class, 'ai'])->name('analytics.ai');
 });
 
 require __DIR__.'/auth.php';
