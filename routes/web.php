@@ -9,6 +9,7 @@ use App\Http\Controllers\LiveController;
 use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\ContentController;
 use App\Http\Controllers\RestockController;
+use App\Http\Controllers\PricingController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -33,6 +34,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/analytics/ai', [AnalyticsController::class, 'ai'])->name('analytics.ai');
     Route::get('/restock', [RestockController::class, 'index'])->name('restock.index');
     Route::post('/restock/{ingredient}', [RestockController::class, 'receive'])->name('restock.receive');
+    Route::get('/pricing', [PricingController::class, 'index'])->name('pricing.index');
+    Route::post('/pricing/ai', [PricingController::class, 'ai'])->name('pricing.ai');
+    Route::post('/pricing/{menu}', [PricingController::class, 'apply'])->name('pricing.apply');
 });
 
 require __DIR__.'/auth.php';
