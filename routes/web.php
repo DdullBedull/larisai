@@ -7,6 +7,7 @@ use App\Http\Controllers\MenuController;
 use App\Http\Controllers\PosController;
 use App\Http\Controllers\LiveController;
 use App\Http\Controllers\AnalyticsController;
+use App\Http\Controllers\ContentController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -26,6 +27,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/pos', [PosController::class, 'store'])->name('pos.store');
     Route::get('/live', [LiveController::class, 'show'])->name('live');
     Route::get('/analytics', [AnalyticsController::class, 'index'])->name('analytics.index');
+    Route::get('/content', [ContentController::class, 'index'])->name('content.index');
+    Route::post('/content/generate', [ContentController::class, 'generate'])->name('content.generate');
 });
 
 require __DIR__.'/auth.php';
