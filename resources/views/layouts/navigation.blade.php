@@ -24,6 +24,9 @@
                     <x-nav-link :href="route('pos.index')" :active="request()->routeIs('pos.*')">
                         {{ __('Kasir') }}
                     </x-nav-link>
+                    <x-nav-link :href="route('analytics.index')" :active="request()->routeIs('analytics.*')">
+                        {{ __('Analitik') }}
+                    </x-nav-link>
                 </div>
             </div>
 
