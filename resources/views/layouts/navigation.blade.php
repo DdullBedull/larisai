@@ -30,6 +30,9 @@
                     <x-nav-link :href="route('content.index')" :active="request()->routeIs('content.*')">
                         {{ __('Konten') }}
                     </x-nav-link>
+                    <x-nav-link :href="route('restock.index')" :active="request()->routeIs('restock.*')">
+                        {{ __('Stok') }}
+                    </x-nav-link>
                 </div>
             </div>
 

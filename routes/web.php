@@ -8,6 +8,7 @@ use App\Http\Controllers\PosController;
 use App\Http\Controllers\LiveController;
 use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\ContentController;
+use App\Http\Controllers\RestockController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -30,6 +31,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/content', [ContentController::class, 'index'])->name('content.index');
     Route::post('/content/generate', [ContentController::class, 'generate'])->name('content.generate');
     Route::post('/analytics/ai', [AnalyticsController::class, 'ai'])->name('analytics.ai');
+    Route::get('/restock', [RestockController::class, 'index'])->name('restock.index');
+    Route::post('/restock/{ingredient}', [RestockController::class, 'receive'])->name('restock.receive');
 });
 
 require __DIR__.'/auth.php';
