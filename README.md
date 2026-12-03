@@ -1,59 +1,75 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# LarisAI
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Asisten AI untuk pemasaran dan analisis penjualan UMKM F&B (kedai kopi, warung makan, katering kecil).
+Proyek Technopreneurship Kelompok 6, Universitas Pamulang.
 
-## About Laravel
+## Fitur
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Kasir (POS mini)**: catat penjualan; stok bahan berkurang otomatis berdasarkan resep.
+- **Dashboard live**: stok, omzet, dan transaksi ter-update otomatis tanpa refresh.
+- **Analitik penjualan**: omzet harian, menu terlaris, jam ramai, insight otomatis, dan saran AI.
+- **Rekomendasi stok**: prediksi kebutuhan bahan besok dari rata-rata penjualan hari yang sama.
+- **Saran harga & promo**: harga dari modal resep dan target margin, plus ide promo AI.
+- **Konten otomatis**: caption promo untuk Instagram, WhatsApp, dan TikTok dibuat AI.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Teknologi
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Laravel 12, MySQL, Blade, Alpine.js, Tailwind CSS, Laravel Breeze, Google Gemini API.
 
-## Learning Laravel
+## Catatan teknis
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- Prediksi stok dan insight otomatis berbasis aturan dan rata-rata historis (bukan machine learning).
+- Caption, saran analitik, dan ide promo dibuat oleh Gemini dari ringkasan data penjualan.
+- Real-time dashboard memakai polling tiap 3 detik.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Cara menjalankan
 
-## Laravel Sponsors
+Kebutuhan: PHP 8.2+, Composer, Node.js 20.19+ atau 22.12+, MySQL.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```bash
+git clone https://github.com/DdullBedull/larisai.git
+cd larisai
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+```
 
-### Premium Partners
+Buat database `larisai` di MySQL, lalu atur `.env`:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=larisai
+DB_USERNAME=root
+DB_PASSWORD=
 
-## Contributing
+APP_TIMEZONE=Asia/Jakarta
+GEMINI_API_KEY=isi_dengan_api_key_dari_google_ai_studio
+GEMINI_MODEL=gemini-flash-latest
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Lanjutkan:
 
-## Code of Conduct
+```bash
+php artisan migrate
+php artisan serve
+npm run dev
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Buka `http://127.0.0.1:8000`, daftar akun (nama akun = nama kedai), lalu isi Bahan, Menu, dan resep.
 
-## Security Vulnerabilities
+### Data penjualan contoh (untuk demo)
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+php artisan larisai:seed-sales email@akun.com --days=30 --fresh
+```
 
-## License
+Perintah ini membuat riwayat transaksi 30 hari tanpa mengurangi stok.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Pengembangan lanjutan
+
+- Posting otomatis ke Instagram
+- Peramalan permintaan dengan machine learning
+- Integrasi dengan POS dan platform food delivery
