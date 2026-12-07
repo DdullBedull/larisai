@@ -68,6 +68,20 @@ php artisan larisai:seed-sales email@akun.com --days=30 --fresh
 
 Perintah ini membuat riwayat transaksi 30 hari tanpa mengurangi stok.
 
+## Role & Hak Akses
+
+| Role | Halaman yang bisa dibuka |
+|---|---|
+| Pemilik | Semua: dashboard, bahan, menu, kasir, analitik, konten, stok, harga, kelola staf |
+| Kasir | Hanya halaman Kasir (POS) |
+| Staf Gudang | Bahan dan Stok (papan stok real-time) |
+
+**Cara mencoba:**
+1. Daftar akun lewat halaman Register. Akun ini otomatis jadi **Pemilik** (nama akun = nama kedai).
+2. Login sebagai pemilik, buka menu **Staf**, lalu buat akun Kasir dan Staf Gudang.
+3. Login pakai akun staf di jendela/browser lain untuk melihat tampilan tiap role.
+   Transaksi dari Kasir akan langsung mengurangi stok yang terlihat di Gudang dan Dashboard.
+
 ## Pengembangan lanjutan
 
 - Posting otomatis ke Instagram
