@@ -20,7 +20,7 @@ class PricingController extends Controller
 
     public function apply(Request $request, Menu $menu)
     {
-        abort_unless($menu->user_id === $request->user()->id, 403);
+        abort_unless($menu->user_id === $request->user()->shop_id, 403);
 
         $data = $request->validate(['price' => ['required', 'integer', 'min:0']]);
         $menu->update(['price' => $data['price']]);
@@ -47,7 +47,7 @@ class PricingController extends Controller
             ->implode("\n");
 
         $prompt = "Kamu adalah konsultan bisnis untuk UMKM kuliner di Indonesia.\n"
-            . "Data menu kedai \"{$user->name}\":\n{$lines}\n\n"
+            . "Data menu kedai \"{$user->shop_name}\":\n{$lines}\n\n"
             . 'Berikan tepat 3 ide promo konkret berdasarkan data di atas. Aturan: bahasa Indonesia santai tapi profesional, '
             . 'tiap ide 1 sampai 2 kalimat, awali dengan nomor 1., 2., 3., sebut nama menu dan angka diskon atau bundling-nya, '
             . 'jangan pernah memberi diskon melebihi batas diskon maksimal aman, jangan memakai tanda bintang atau markdown.';
@@ -72,7 +72,7 @@ class PricingController extends Controller
         $mid = now()->subDays(15)->startOfDay();
 
         $sold = TransactionItem::join('transactions', 'transactions.id', '=', 'transaction_items.transaction_id')
-            ->where('transactions.user_id', $user->id)
+            ->where('transactions.user_id', $user->shop_id)
             ->where('transactions.created_at', '>=', $from)
             ->whereNotNull('transaction_items.menu_id')
             ->get(['transaction_items.menu_id', 'transaction_items.qty', 'transactions.created_at as sold_at'])

@@ -42,7 +42,7 @@ class ContentController extends Controller
         $prompt = "Kamu adalah copywriter media sosial untuk UMKM kuliner di Indonesia.\n"
             . "Tulis 1 caption {$data['platform']} untuk menu \"{$menu->name}\" "
             . 'seharga Rp ' . number_format($menu->price, 0, ',', '.')
-            . " dari kedai \"{$user->name}\".\n"
+            . " dari kedai \"{$user->shop_name}\".\n"
             . "Gaya bahasa: {$toneDesc}.\n"
             . ($data['note'] ? "Info promo yang harus disebut: {$data['note']}.\n" : '')
             . "Aturan: bahasa Indonesia, maksimal 60 kata, 2 sampai 3 emoji, akhiri dengan ajakan membeli. {$platformRule}\n"
