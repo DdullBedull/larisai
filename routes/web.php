@@ -17,6 +17,13 @@ Route::get('/', function () {
 });
 
 Route::get('/dashboard', function () {
+    $user = auth()->user();
+
+    // staf nggak punya dashboard, lempar ke halaman kerjanya
+    if (! $user->isPemilik()) {
+        return redirect()->route($user->homeRoute());
+    }
+
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
