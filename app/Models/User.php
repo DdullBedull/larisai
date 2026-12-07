@@ -72,4 +72,14 @@ class User extends Authenticatable
     {
         return $this->role === 'gudang';
     }
+
+        // halaman pertama setelah login, sesuai role
+    public function homeRoute(): string
+    {
+        return match ($this->role) {
+            'kasir' => 'pos.index',
+            'gudang' => 'ingredients.index',
+            default => 'dashboard',
+        };
+    }
 }

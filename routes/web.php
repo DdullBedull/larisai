@@ -10,12 +10,20 @@ use App\Http\Controllers\PricingController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RestockController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\StaffController;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
 Route::get('/dashboard', function () {
+    $user = auth()->user();
+
+    // staf nggak punya dashboard, lempar ke halaman kerjanya
+    if (! $user->isPemilik()) {
+        return redirect()->route($user->homeRoute());
+    }
+
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
@@ -34,6 +42,9 @@ Route::middleware('auth')->group(function () {
         Route::get('/pricing', [PricingController::class, 'index'])->name('pricing.index');
         Route::post('/pricing/ai', [PricingController::class, 'ai'])->name('pricing.ai');
         Route::post('/pricing/{menu}', [PricingController::class, 'apply'])->name('pricing.apply');
+        Route::get('/staff', [StaffController::class, 'index'])->name('staff.index');
+        Route::post('/staff', [StaffController::class, 'store'])->name('staff.store');
+        Route::delete('/staff/{user}', [StaffController::class, 'destroy'])->name('staff.destroy');
     });
 
     // pemilik dan staf gudang
