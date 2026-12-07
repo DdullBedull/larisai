@@ -21,7 +21,8 @@
                         ['analytics.index', 'Analitik', 'analytics.*'],
                         ['content.index', 'Konten', 'content.*'],
                         ['restock.index', 'Stok', 'restock.*'],
-                        ['pricing.index', 'Harga', 'pricing.*']
+                        ['pricing.index', 'Harga', 'pricing.*'],
+                        ['staff.index', 'Staf', 'staff.*']
                     ] as [$route, $label, $activePattern])
                         <a href="{{ route($route) }}" 
                            class="inline-flex items-center px-3 py-2 text-sm font-medium transition-all duration-200 rounded-xl hover:bg-emerald-50 hover:text-emerald-900 {{ request()->routeIs($activePattern) ? 'text-emerald-900 bg-emerald-50' : 'text-emerald-600' }}">
@@ -85,7 +86,8 @@
                 ['analytics.index', 'Analitik'],
                 ['content.index', 'Konten'],
                 ['restock.index', 'Stok'],
-                ['pricing.index', 'Harga']
+                ['pricing.index', 'Harga'],
+                ['staff.index', 'Staf']
             ] as [$route, $label])
                 <a href="{{ route($route) }}" 
                    class="block px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 hover:bg-emerald-50 hover:text-emerald-900 {{ request()->routeIs($route . '*') ? 'text-emerald-900 bg-emerald-50' : 'text-emerald-600' }}">
