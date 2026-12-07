@@ -1,52 +1,50 @@
 <x-guest-layout>
-    <form method="POST" action="{{ route('register') }}">
+    <form method="POST" action="{{ route('register') }}" class="space-y-5">
         @csrf
 
-        <!-- Name -->
+        <!-- Nama Kedai -->
         <div>
-            <x-input-label for="name" :value="__('Nama Kedai')" />
-            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
-            <x-input-error :messages="$errors->get('name')" class="mt-2" />
+            <label for="name" class="text-sm font-bold text-emerald-950 mb-2 block">Nama Kedai</label>
+            <x-text-input id="name" class="block w-full py-3.5 pl-4 pr-4 border-2 border-emerald-200 rounded-2xl focus:border-amber-400 focus:ring-2 focus:ring-amber-200 transition-colors" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" placeholder="Nama kedai kamu" />
+            @error('name')
+                <div class="mt-2 text-sm text-emerald-600">{{ $message }}</div>
+            @enderror
         </div>
 
         <!-- Email Address -->
-        <div class="mt-4">
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+        <div>
+            <label for="email" class="text-sm font-bold text-emerald-950 mb-2 block">Email</label>
+            <x-text-input id="email" class="block w-full py-3.5 pl-4 pr-4 border-2 border-emerald-200 rounded-2xl focus:border-amber-400 focus:ring-2 focus:ring-amber-200 transition-colors" type="email" name="email" :value="old('email')" required autocomplete="username" placeholder="alamamail@example.com" />
+            @error('email')
+                <div class="mt-2 text-sm text-emerald-600">{{ $message }}</div>
+            @enderror
         </div>
 
         <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+        <div>
+            <label for="password" class="text-sm font-bold text-emerald-950 mb-2 block">Password</label>
+            <x-text-input id="password" class="block w-full py-3.5 pl-4 pr-4 border-2 border-emerald-200 rounded-2xl focus:border-amber-400 focus:ring-2 focus:ring-amber-200 transition-colors" type="password" name="password" required autocomplete="new-password" placeholder="Minimal 8 karakter" />
+            @error('password')
+                <div class="mt-2 text-sm text-emerald-600">{{ $message }}</div>
+            @enderror
         </div>
 
         <!-- Confirm Password -->
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
-
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                            type="password"
-                            name="password_confirmation" required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
+        <div>
+            <label for="password_confirmation" class="text-sm font-bold text-emerald-950 mb-2 block">Konfirmasi Password</label>
+            <x-text-input id="password_confirmation" class="block w-full py-3.5 pl-4 pr-4 border-2 border-emerald-200 rounded-2xl focus:border-amber-400 focus:ring-2 focus:ring-amber-200 transition-colors" type="password" name="password_confirmation" required autocomplete="new-password" placeholder="Ulangi password" />
+            @error('password_confirmation')
+                <div class="mt-2 text-sm text-emerald-600">{{ $message }}</div>
+            @enderror
         </div>
 
-        <div class="flex items-center justify-end mt-4">
-            <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('login') }}">
-                {{ __('Already registered?') }}
-            </a>
+        <button type="submit" class="w-full py-3.5 rounded-2xl bg-amber-400 text-emerald-950 font-bold text-lg hover:bg-amber-500 transition-all shadow-lg shadow-amber-200">
+            Daftar
+        </button>
 
-            <x-primary-button class="ms-4">
-                {{ __('Register') }}
-            </x-primary-button>
+        <div class="text-center text-sm text-emerald-500">
+            Sudah punya akun?
+            <a href="{{ route('login') }}" class="font-bold text-emerald-950 hover:text-amber-600 transition-colors">Masuk</a>
         </div>
     </form>
 </x-guest-layout>
