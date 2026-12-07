@@ -2,43 +2,18 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
-    protected $fillable = [
-        'name',
-        'email',
-        'password',
-    ];
+    protected $fillable = ['name', 'email', 'password', 'role', 'shop_id'];
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
-     */
-    protected $hidden = [
-        'password',
-        'remember_token',
-    ];
+    protected $hidden = ['password', 'remember_token'];
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
@@ -47,19 +22,54 @@ class User extends Authenticatable
         ];
     }
 
+    protected static function booted(): void
+    {
+        // akun baru yang mendaftar sendiri = pemilik kedainya sendiri
+        static::created(function (User $user) {
+            if ($user->shop_id === null) {
+                $user->forceFill(['shop_id' => $user->id])->saveQuietly();
+            }
+        });
+    }
+
+    // data kedai terikat ke shop_id, jadi staf otomatis melihat data pemiliknya
     public function menus()
     {
-        return $this->hasMany(Menu::class);
+        return $this->hasMany(Menu::class, 'user_id', 'shop_id');
     }
 
     public function ingredients()
     {
-        return $this->hasMany(Ingredient::class);
+        return $this->hasMany(Ingredient::class, 'user_id', 'shop_id');
     }
 
     public function transactions()
     {
-        return $this->hasMany(Transaction::class);
+        return $this->hasMany(Transaction::class, 'user_id', 'shop_id');
+    }
+
+    public function shopOwner()
+    {
+        return $this->belongsTo(User::class, 'shop_id');
+    }
+
+    public function getShopNameAttribute(): string
+    {
+        return $this->shopOwner?->name ?? $this->name;
+    }
+
+    public function isPemilik(): bool
+    {
+        return $this->role === 'pemilik';
+    }
+
+    public function isKasir(): bool
+    {
+        return $this->role === 'kasir';
+    }
+
+    public function isGudang(): bool
+    {
+        return $this->role === 'gudang';
     }
 }
-

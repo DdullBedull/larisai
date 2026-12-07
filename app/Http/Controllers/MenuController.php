@@ -35,7 +35,7 @@ class MenuController extends Controller
 
     public function edit(Request $request, Menu $menu)
     {
-        abort_unless($menu->user_id === $request->user()->id, 403);
+        abort_unless($menu->user_id === $request->user()->shop_id, 403);
 
         $ingredients = $request->user()->ingredients()->orderBy('name')->get();
         $recipe = $menu->ingredients()->get()
@@ -47,7 +47,7 @@ class MenuController extends Controller
 
     public function update(Request $request, Menu $menu)
     {
-        abort_unless($menu->user_id === $request->user()->id, 403);
+        abort_unless($menu->user_id === $request->user()->shop_id, 403);
 
         $data = $this->validated($request);
         $menu->update(['name' => $data['name'], 'price' => $data['price']]);
@@ -58,7 +58,7 @@ class MenuController extends Controller
 
     public function destroy(Request $request, Menu $menu)
     {
-        abort_unless($menu->user_id === $request->user()->id, 403);
+        abort_unless($menu->user_id === $request->user()->shop_id, 403);
         $menu->delete();
 
         return redirect()->route('menus.index')->with('status', 'Menu dihapus.');

@@ -28,14 +28,14 @@ class IngredientController extends Controller
 
     public function edit(Request $request, Ingredient $ingredient)
     {
-        abort_unless($ingredient->user_id === $request->user()->id, 403);
+        abort_unless($ingredient->user_id === $request->user()->shop_id, 403);
 
         return view('ingredients.edit', compact('ingredient'));
     }
 
     public function update(Request $request, Ingredient $ingredient)
     {
-        abort_unless($ingredient->user_id === $request->user()->id, 403);
+        abort_unless($ingredient->user_id === $request->user()->shop_id, 403);
         $ingredient->update($this->validated($request));
 
         return redirect()->route('ingredients.index')->with('status', 'Bahan diperbarui.');
@@ -43,7 +43,7 @@ class IngredientController extends Controller
 
     public function destroy(Request $request, Ingredient $ingredient)
     {
-        abort_unless($ingredient->user_id === $request->user()->id, 403);
+        abort_unless($ingredient->user_id === $request->user()->shop_id, 403);
         $ingredient->delete();
 
         return redirect()->route('ingredients.index')->with('status', 'Bahan dihapus.');

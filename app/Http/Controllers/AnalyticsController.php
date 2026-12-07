@@ -34,7 +34,7 @@ class AnalyticsController extends Controller
         $low = $user->ingredients()->whereColumn('stock', '<=', 'min_stock')->pluck('name')->implode(', ');
 
         $prompt = "Kamu adalah konsultan bisnis untuk UMKM kuliner di Indonesia.\n"
-            . "Berikut ringkasan penjualan kedai \"{$user->name}\" selama {$range} hari terakhir:\n"
+            . "Berikut ringkasan penjualan kedai \"{$user->shop_name}\" selama {$range} hari terakhir:\n"
             . 'Total omzet: Rp ' . number_format($s['revenue'], 0, ',', '.') . "\n"
             . "Jumlah transaksi: {$s['count']}\n"
             . 'Rata-rata per transaksi: Rp ' . number_format($s['avg'], 0, ',', '.') . "\n"
@@ -95,7 +95,7 @@ class AnalyticsController extends Controller
 
         // menu terlaris
         $menus = TransactionItem::join('transactions', 'transactions.id', '=', 'transaction_items.transaction_id')
-            ->where('transactions.user_id', $user->id)
+            ->where('transactions.user_id', $user->shop_id)
             ->where('transactions.created_at', '>=', $from)
             ->selectRaw('menu_name, SUM(qty) as qty, SUM(subtotal) as revenue')
             ->groupBy('menu_name')->orderByDesc('qty')->get();

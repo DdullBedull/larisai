@@ -17,7 +17,7 @@ class RestockController extends Controller
         $menus = $user->menus()->with('ingredients')->get()->keyBy('id');
 
         $rows = TransactionItem::join('transactions', 'transactions.id', '=', 'transaction_items.transaction_id')
-            ->where('transactions.user_id', $user->id)
+            ->where('transactions.user_id', $user->shop_id)
             ->where('transactions.created_at', '>=', now()->subDays(28)->startOfDay())
             ->whereNotNull('transaction_items.menu_id')
             ->get(['transaction_items.menu_id', 'transaction_items.qty', 'transactions.created_at as sold_at']);
@@ -72,7 +72,7 @@ class RestockController extends Controller
 
     public function receive(Request $request, Ingredient $ingredient)
     {
-        abort_unless($ingredient->user_id === $request->user()->id, 403);
+        abort_unless($ingredient->user_id === $request->user()->shop_id, 403);
 
         $data = $request->validate(['qty' => ['required', 'numeric', 'min:0.01']]);
         $ingredient->increment('stock', $data['qty']);
