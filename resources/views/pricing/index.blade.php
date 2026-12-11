@@ -1,89 +1,123 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex justify-between items-center">
-            <h2 class="font-semibold text-xl text-gray-800">Saran Harga & Promo</h2>
-            <div class="flex items-center gap-2 text-sm">
-                <span class="text-gray-500">Target margin</span>
+        <h2 class="text-2xl font-bold text-gray-900">Saran Harga & Promo</h2>
+    </x-slot>
+    <x-slot name="subheader">
+        Optimalkan margin harga untuk semua menu kedai kamu.
+    </x-slot>
+
+    <div class="space-y-6">
+        @if (session('status'))
+            <div class="p-4 bg-emerald-50 border border-emerald-100 text-emerald-800 rounded-2xl flex items-center gap-3">
+                <svg class="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span class="text-sm font-medium">{{ session('status') }}</span>
+            </div>
+        @endif
+
+        <div class="flex items-center justify-between flex-wrap gap-4">
+            <h3 class="text-xl font-bold text-gray-900">Analisis Harga</h3>
+            <div class="flex items-center gap-2">
+                <span class="text-sm text-gray-600">Target margin:</span>
                 @foreach ([40, 50, 60, 70] as $m)
-                    <a href="{{ route('pricing.index', ['margin' => $m]) }}"
-                       class="px-3 py-1 rounded-full border {{ $target === $m ? 'bg-gray-800 text-white' : 'bg-white text-gray-600' }}">{{ $m }}%</a>
+                    <a href="{{ route('pricing.index', ['margin' => $m]) }}" class="px-3 py-1 rounded-full text-xs font-bold transition-all"
+                       :class="{{ $target === $m ? 'bg-emerald-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200' }}">
+                        {{ $m }}%
+                    </a>
                 @endforeach
             </div>
         </div>
-    </x-slot>
 
-    <div class="py-8 max-w-6xl mx-auto sm:px-6 lg:px-8 space-y-6">
-        @if (session('status'))
-            <div class="p-3 bg-green-100 text-green-800 rounded">{{ session('status') }}</div>
-        @endif
-
-        <div class="bg-white shadow sm:rounded-lg overflow-x-auto">
-            <table class="w-full text-sm text-left">
-                <thead class="bg-gray-50 text-gray-600">
-                    <tr>
-                        <th class="p-3">Menu</th><th class="p-3">Harga</th><th class="p-3">Modal</th>
-                        <th class="p-3">Margin</th><th class="p-3">Terjual 30 hari</th>
-                        <th class="p-3">Kategori</th><th class="p-3">Saran</th><th class="p-3"></th>
-                    </tr>
-                </thead>
-                <tbody>
-                @forelse ($rows as $r)
-                    <tr class="border-t align-top">
-                        <td class="p-3 font-medium">{{ $r['name'] }}</td>
-                        <td class="p-3">Rp {{ number_format($r['price'], 0, ',', '.') }}</td>
-                        <td class="p-3">Rp {{ number_format($r['hpp'], 0, ',', '.') }}</td>
-                        <td class="p-3 {{ $r['hpp'] > 0 && $r['margin'] < $target ? 'text-red-600 font-semibold' : '' }}">
-                            {{ $r['hpp'] > 0 ? $r['margin'].'%' : '-' }}
-                        </td>
-                        <td class="p-3">
-                            {{ $r['qty'] }} porsi
-                            @if ($r['trend'] !== null)
-                                <span class="{{ $r['trend'] >= 0 ? 'text-green-600' : 'text-red-600' }} text-xs">
-                                    {{ $r['trend'] >= 0 ? '▲' : '▼' }}{{ abs($r['trend']) }}%
-                                </span>
-                            @endif
-                        </td>
-                        <td class="p-3">
-                            <span class="px-2 py-1 text-xs rounded-full whitespace-nowrap
-                                {{ ['Bintang' => 'bg-amber-100 text-amber-700', 'Andalan' => 'bg-blue-100 text-blue-700',
-                                    'Potensi' => 'bg-emerald-100 text-emerald-700', 'Evaluasi' => 'bg-red-100 text-red-700'][$r['tag']] ?? 'bg-gray-100 text-gray-600' }}">
-                                {{ $r['tag'] }}
-                            </span>
-                        </td>
-                        <td class="p-3 text-gray-700 max-w-sm">{{ $r['advice'] }}</td>
-                        <td class="p-3 text-right">
-                            @if ($r['suggested'] && $r['suggested'] > $r['price'])
-                                <form method="POST" action="{{ route('pricing.apply', $r['id']) }}">
-                                    @csrf
-                                    <input type="hidden" name="margin" value="{{ $target }}">
-                                    <input type="hidden" name="price" value="{{ $r['suggested'] }}">
-                                    <button class="text-indigo-600 text-sm whitespace-nowrap">
-                                        Terapkan Rp {{ number_format($r['suggested'], 0, ',', '.') }}
-                                    </button>
-                                </form>
-                            @endif
-                        </td>
-                    </tr>
-                @empty
-                    <tr><td colspan="8" class="p-6 text-center text-gray-500">Belum ada menu.</td></tr>
-                @endforelse
-                </tbody>
-            </table>
+        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left">
+                    <thead class="bg-gray-50 text-gray-500 font-bold uppercase tracking-wider text-[10px]">
+                        <tr>
+                            <th class="px-6 py-4">Menu</th>
+                            <th class="px-6 py-4">Harga Jual</th>
+                            <th class="px-6 py-4">Modal</th>
+                            <th class="px-6 py-4">Margin</th>
+                            <th class="px-6 py-4">Terjual 30 hari</th>
+                            <th class="px-6 py-4">Kategori</th>
+                            <th class="px-6 py-4">Rekomendasi</th>
+                            <th class="px-6 py-4 text-right">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-50">
+                        @forelse ($rows as $r)
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4 font-medium text-gray-900">{{ $r['name'] }}</td>
+                                <td class="px-6 py-4 font-semibold text-emerald-700">Rp {{ number_format($r['price'], 0, ',', '.') }}</td>
+                                <td class="px-6 py-4 text-gray-600">Rp {{ number_format($r['hpp'], 0, ',', '.') }}</td>
+                                <td class="px-6 py-4">
+                                    @if ($r['hpp'] > 0 && $r['margin'] < $target)
+                                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700">
+                                            {{ $r['margin'] }}%
+                                        </span>
+                                    @elseif ($r['hpp'] > 0)
+                                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">
+                                            {{ $r['margin'] }}%
+                                        </span>
+                                    @else
+                                        <span class="text-gray-400">-</span>
+                                    @endif
+                                </td>
+                                <td class="px-6 py-4 text-gray-600">
+                                    {{ $r['qty'] }} porsi
+                                    @if ($r['trend'] !== null)
+                                        <span class="ml-1 text-xs {{ $r['trend'] >= 0 ? 'text-green-600' : 'text-rose-600' }}">
+                                            {{ $r['trend'] >= 0 ? '▲' : '▼' }} {{ abs($r['trend']) }}%
+                                        </span>
+                                    @endif
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold
+                                        @if ($r['tag'] === 'Bintang') bg-amber-100 text-amber-700
+                                        @elseif ($r['tag'] === 'Andalan') bg-blue-100 text-blue-700
+                                        @elseif ($r['tag'] === 'Potensi') bg-emerald-100 text-emerald-700
+                                        @else bg-rose-100 text-rose-700 @endif">
+                                        {{ $r['tag'] }}
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-gray-500 max-w-xs">{{ Str::limit($r['advice'], 60) }}</td>
+                                <td class="px-6 py-4 text-right">
+                                    @if ($r['suggested'] && $r['suggested'] > $r['price'])
+                                        <form method="POST" action="{{ route('pricing.apply', $r['id']) }}" class="inline">
+                                            @csrf
+                                            <input type="hidden" name="margin" value="{{ $target }}">
+                                            <input type="hidden" name="price" value="{{ $r['suggested'] }}">
+                                            <button class="text-emerald-600 font-bold text-sm hover:text-emerald-800 transition-colors">
+                                                Terapkan Rp {{ number_format($r['suggested'], 0, ',', '.') }}
+                                            </button>
+                                        </form>
+                                    @endif
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="8" class="px-6 py-12 text-center text-gray-400 italic">
+                                    Belum ada menu yang dapat dianalisis.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
         </div>
 
-        <div class="bg-white p-4 shadow sm:rounded-lg" x-data="promoAi({{ $target }})">
-            <div class="flex items-center justify-between mb-2">
-                <h3 class="font-semibold">✦ Ide promo AI (Gemini)</h3>
+        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-bold text-gray-900">✦ Ide Promo AI</h3>
                 <button type="button" @click="ask()" :disabled="loading"
-                        class="px-3 py-2 bg-amber-500 text-white rounded-md text-sm font-semibold disabled:opacity-50">
-                    <span x-text="loading ? 'AI sedang berpikir...' : (ideas ? 'Minta ide lagi' : 'Minta ide promo')"></span>
+                        class="px-4 py-2 rounded-xl text-sm font-bold text-white transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                        :class="loading ? 'bg-amber-500 cursor-wait' : 'bg-amber-500 hover:bg-amber-600'">
+                    <span x-text="loading ? 'AI sedang berpikir...' : 'Minta ide promo'"></span>
                 </button>
             </div>
-            <p x-show="!ideas && !error && !loading" class="text-sm text-gray-400">
+            <p x-show="!ideas && !error && !loading" class="text-sm text-gray-400 mb-4">
                 AI membuat 3 ide promo dari data menu di atas, dengan diskon yang tetap aman untuk margin.
             </p>
-            <p x-show="error" x-text="error" class="text-sm text-red-600"></p>
-            <div x-show="ideas" x-text="ideas" class="text-sm leading-relaxed whitespace-pre-wrap"></div>
+            <p x-show="error" x-text="error" class="text-sm text-rose-600 mb-4"></p>
+            <div x-show="ideas" x-text="ideas" class="text-sm leading-relaxed bg-gray-50 p-4 rounded-2xl whitespace-pre-wrap"></div>
         </div>
     </div>
 

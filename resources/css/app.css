@@ -2,6 +2,24 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  :root {
+    --color-primary: #1B9174;
+    --color-primary-hover: #157A62;
+    --color-primary-soft: #E6F4F0;
+    --color-dark: #1F2A37;
+    --color-bg-app: #F5F6F7;
+    --color-bg-page: #D9E7E3;
+    --color-surface: #FFFFFF;
+    --color-chip: #EDEFF1;
+    --color-border: #E3E6E8;
+    --color-text: #111827;
+    --color-text-muted: #6B7280;
+    --color-star: #F5B301;
+    --color-danger: #E5484D;
+  }
+}
+
 @layer utilities {
   html {
     scroll-behavior: smooth;
